@@ -16,7 +16,7 @@ for (let day = 1; day <= 24; day++) {
     if (languages.length !== 3) throw new Error(`Only ${languages.join(',') || 'legacy English'} present`);
     for (const lang of languages) {
       const c = content[lang];
-      assert.ok(c.title && c.scripture && c.questions && c.promise && c.connection && c.familyChallenge, `${lang}: missing section`);
+      assert.ok(c.title && c.scripture && c.questions && c.promise && c.familyChallenge, `${lang}: missing section`);
       assert.ok(c.storyPages?.length || c.bibleStory?.paragraphs?.length, `${lang}: empty story`);
       assert.deepEqual(shape(c), shape(content.en), `${lang}: different field structure`);
       if(c.storyPages) for(const page of c.storyPages) assert.ok(page.title && page.paragraphs.length, `${lang}: empty story page`);

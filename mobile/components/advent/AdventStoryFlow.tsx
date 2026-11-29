@@ -17,7 +17,6 @@ import { AdventStory } from "../../data/storyTypes";
 import { getTranslations } from "../../i18n/translations";
 import { useAdvent } from "../../state/AdventContext";
 import { AdventStoryCover } from "./AdventStoryCover";
-import { BigStoryConnection } from "./BigStoryConnection";
 import { DayComplete } from "./DayComplete";
 import { DiscussionQuestions } from "./DiscussionQuestions";
 import { StoryPrayer } from "./StoryPrayer";
@@ -28,7 +27,7 @@ import { TodaysTruth } from "./TodaysTruth";
 
 type Props = { story: AdventStory; images: AdventStoryImages };
 
-const STAGE_ORDER: StoryStage[] = ["cover", "story", "truth", "bigStory", "discussion", "prayer", "complete"];
+const STAGE_ORDER: StoryStage[] = ["cover", "story", "truth", "discussion", "prayer", "complete"];
 
 export function AdventStoryFlow({ story, images }: Props) {
   const { completeDay, completedDays, isHydrated, selectedLanguage } = useAdvent();
@@ -84,12 +83,11 @@ export function AdventStoryFlow({ story, images }: Props) {
         <View style={styles.navSpacer} />
       </View>
 
-      <StoryProgress stage={stage} labels={t.storyProgress} day={story.day} completedDays={completedDays} />
+      <StoryProgress stage={stage} labels={t.storyProgress.filter((_,index)=>index!==3)} day={story.day} completedDays={completedDays} />
       <ScrollView ref={scrollRef} style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {stage === "cover" && <AdventStoryCover story={story} hero={images.hero} labels={{ day: t.dayOfTwentyFour(story.day), todaysQuestion: t.todaysQuestion, begin: t.beginStory }} onBegin={() => moveTo("story")} />}
         {stage === "story" && <StoryReader story={story} scene={scene} images={images} labels={{ heading: t.theBibleStory, previous: t.previous, next: t.next, finish: t.finishStory }} onPrevious={goBack} onNext={nextStoryScene} />}
-        {stage === "truth" && <TodaysTruth truth={story.todaysTruth} labels={{ heading: t.todaysTruth, remember: t.holdOntoThis, previous: t.previous, continue: t.continue }} onPrevious={goBack} onNext={() => moveTo("bigStory")} />}
-        {stage === "bigStory" && <BigStoryConnection bigStory={story.bigStory} labels={{ heading: t.theBigStory, previous: t.previous, continue: t.continue }} onPrevious={goBack} onNext={() => moveTo("discussion")} />}
+        {stage === "truth" && <TodaysTruth truth={story.todaysTruth} labels={{ heading: t.todaysTruth, remember: t.holdOntoThis, previous: t.previous, continue: t.continue }} onPrevious={goBack} onNext={() => moveTo("discussion")} />}
         {stage === "discussion" && <DiscussionQuestions questions={story.discussionQuestions} familyChallenge={story.familyChallenge} labels={{ heading: t.talkAboutIt, intro: t.talkIntro, familyChallenge: t.familyChallenge, previous: t.previous, continue: t.continue }} onPrevious={goBack} onNext={() => moveTo("prayer")} />}
         {stage === "prayer" && <StoryPrayer prayer={story.prayer} labels={{ heading: t.letsPray, intro: t.prayerIntro, previous: t.previous, complete: t.finishDay }} onPrevious={goBack} onNext={() => void complete()} />}
         {stage === "complete" && <DayComplete day={story.day} message={story.completedMessage} labels={{ heading: t.doneForToday, greatJob: t.greatJob, completed: t.completedDay(story.day), tomorrow: t.seeTomorrow, calendar: t.backToCalendar }} onTomorrow={() => router.replace(`/advent/${story.day + 1}`)} onCalendar={() => router.replace("/home")} hasTomorrow={story.day < 24} />}

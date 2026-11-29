@@ -13,7 +13,7 @@ export const LEGAL_CONTENT = {
     ],
     support: [
       'Tap a numbered stop on the map to open its story. On the website and in the iOS and Android apps, story 1 is available immediately; completing a story unlocks the next, regardless of the date. Read at your own pace. Completed stories remain available.',
-      'Read Scripture, Bible Story, Questions, Promise, Connection and Family Challenge. Use Complete Day on the last section to save completion. You can change the language in the story header without losing your place.',
+      'Read Scripture, Bible Story, Questions, Promise and Family Challenge. Use Complete Day on the last section to save completion. Choose your language after the intro or change it in the story header without losing your place.',
       'Stories work offline after installation. YouTube and Maps need an internet connection. If reminders are unavailable, check notification permissions in your device’s settings.',
       'Do not uninstall the app to fix a problem before preserving your progress. When reporting an issue, include your device model, OS version, app version, day number and selected language. Never send a child’s name or private information.',
       'For help, email transfigurationbaptistchurch01@gmail.com. Support: https://baptistslavic.com/advent/support/. Transfiguration Slavic Baptist Church, 14251 Chancellor Blvd, Port Charlotte, FL 33953, USA.',
@@ -33,7 +33,7 @@ export const LEGAL_CONTENT = {
     ],
     support: [
       'Натисніть номер на карті, щоб відкрити історію. На сайті та в застосунках iOS і Android перша історія доступна одразу; завершення історії відкриває наступну незалежно від дати. Читайте у своєму темпі. Завершені історії залишаються доступними.',
-      'Прочитайте Писання, Біблійну історію, Запитання, Обітницю, Зв’язок та Сімейне завдання. На останньому розділі натисніть «Завершити день». Мову можна змінити вгорі історії без втрати місця читання.',
+      'Прочитайте Писання, Біблійну історію, Запитання, Обітницю та Сімейне завдання. На останньому розділі натисніть «Завершити день». Оберіть мову після заставки або змініть її вгорі історії без втрати місця читання.',
       'Після встановлення історії працюють без інтернету. Для YouTube та карти потрібне підключення. Якщо нагадування не працюють, перевірте дозвіл на сповіщення в налаштуваннях пристрою.',
       'Не видаляйте застосунок для виправлення помилки, не зберігши прогрес. Для повідомлення про помилку зазначте модель пристрою, версію системи й застосунку, номер дня та мову. Не надсилайте імен дітей або приватної інформації.',
       'Для допомоги напишіть на transfigurationbaptistchurch01@gmail.com. Підтримка: https://baptistslavic.com/advent/support/. Transfiguration Slavic Baptist Church, 14251 Chancellor Blvd, Port Charlotte, FL 33953, США.',
@@ -53,7 +53,7 @@ export const LEGAL_CONTENT = {
     ],
     support: [
       'Нажмите номер на карте, чтобы открыть историю. На сайте и в приложениях iOS и Android первая история доступна сразу; завершение истории открывает следующую независимо от даты. Читайте в своём темпе. Завершённые истории остаются доступными.',
-      'Прочитайте Писание, Библейскую историю, Вопросы, Обещание, Связь и Семейное задание. В последнем разделе нажмите «Завершить день». Язык можно менять вверху истории без потери места чтения.',
+      'Прочитайте Писание, Библейскую историю, Вопросы, Обещание и Семейное задание. В последнем разделе нажмите «Завершить день». Выберите язык после заставки или измените его вверху истории без потери места чтения.',
       'После установки истории работают без интернета. Для YouTube и карты нужно подключение. Если напоминания не работают, проверьте разрешение на уведомления в настройках устройства.',
       'Не удаляйте приложение для исправления ошибки, не сохранив прогресс. Для сообщения об ошибке укажите модель устройства, версию системы и приложения, номер дня и язык. Не отправляйте имена детей или личную информацию.',
       'Для помощи напишите на transfigurationbaptistchurch01@gmail.com. Поддержка: https://baptistslavic.com/advent/support/. Transfiguration Slavic Baptist Church, 14251 Chancellor Blvd, Port Charlotte, FL 33953, США.',

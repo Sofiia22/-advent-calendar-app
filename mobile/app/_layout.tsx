@@ -5,6 +5,7 @@ import { REVIEW_TEXT } from '../config/review';
 import { PwaStatus } from '../components/PwaStatus';
 import * as SplashScreen from "expo-splash-screen";
 import { AdventIntro } from "../components/AdventIntro";
+import { StartupLanguage } from '../components/StartupLanguage';
 import { useAppFonts } from "../theme/useAppFonts";
 
 import { AdventProvider, useAdvent } from "../state/AdventContext";
@@ -14,11 +15,14 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function AppNavigator() {
   const path = usePathname();
-  const { isHydrated, selectedLanguage, isPreview, setPreview } = useAdvent();
+  const { isHydrated, selectedLanguage, isPreview, setPreview, setLanguage, finishOnboarding } = useAdvent();
   const [fontsReady, fontError] = useAppFonts();
   const [introFinished, setIntroFinished] = useState(false);
+  const [languageConfirmed, setLanguageConfirmed] = useState(false);
   const finishIntro = useCallback(() => setIntroFinished(true), []);
-  const showIntro = path === '/home' && !introFinished;
+  const showIntro = path !== '/review' && !introFinished;
+  const showLanguage = path !== '/review' && introFinished && !languageConfirmed;
+  const covered = showIntro || showLanguage;
   useEffect(() => {
     if (isHydrated && (fontsReady || fontError)) SplashScreen.hideAsync().catch(() => {});
   }, [isHydrated, fontsReady, fontError]);
@@ -28,10 +32,11 @@ function AppNavigator() {
       <Text style={{ color: '#101A3A', textAlign: 'center' }}>{REVIEW_TEXT[selectedLanguage].active}</Text>
       <Pressable accessibilityRole="button" onPress={() => { setPreview(false); }} style={{ padding: 10 }}><Text style={{ color: '#101A3A', textAlign: 'center', textDecorationLine: 'underline' }}>{REVIEW_TEXT[selectedLanguage].exit}</Text></Pressable>
     </View>}
-    <View style={{ flex: 1 }} aria-hidden={showIntro} accessibilityElementsHidden={showIntro} importantForAccessibility={showIntro ? 'no-hide-descendants' : 'auto'}>
+    <View style={{ flex: 1 }} aria-hidden={covered} accessibilityElementsHidden={covered} importantForAccessibility={covered ? 'no-hide-descendants' : 'auto'}>
       <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
     </View>
     {showIntro && isHydrated && (fontsReady || fontError) && <AdventIntro language={selectedLanguage} onFinish={finishIntro} />}
+    {showLanguage && <StartupLanguage language={selectedLanguage} onContinue={async language=>{await setLanguage(language);await finishOnboarding();setLanguageConfirmed(true);}}/>}
   </View>;
 }
 

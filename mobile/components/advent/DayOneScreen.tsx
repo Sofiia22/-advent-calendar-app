@@ -18,7 +18,6 @@ const TONES = [
   { backgroundColor: colors.paper, borderColor: colors.line },
   { backgroundColor: "#F0F9FC", borderColor: "#C9E6EE" },
   { backgroundColor: "#FFF7DD", borderColor: "#ECD38D" },
-  { backgroundColor: "#EAF3F0", borderColor: "#B8D6CD" },
   { backgroundColor: "#FFF2E5", borderColor: "#EBCBB1" },
 ] as const;
 
@@ -70,7 +69,6 @@ export function IllustratedDayScreen({ dayNumber, contentByLanguage, icons, stor
     { title: content.sectionTitles.bibleStory, icon: icons.bibleStory },
     { title: content.sectionTitles.questions, icon: icons.questions },
     { title: content.sectionTitles.promise, icon: icons.promise },
-    { title: content.sectionTitles.connection, icon: icons.connection },
     { title: content.sectionTitles.familyChallenge, icon: icons.familyChallenge },
   ];
 
@@ -82,7 +80,7 @@ export function IllustratedDayScreen({ dayNumber, contentByLanguage, icons, stor
     tabsRef.current?.scrollTo({ x: Math.max(0, next * 91 - 20), animated: true });
   };
 
-  const sectionEyebrow = `${content.navigation.section} ${activeSection + 1} ${content.navigation.of} 6`;
+  const sectionEyebrow = `${content.navigation.section} ${activeSection + 1} ${content.navigation.of} ${sections.length}`;
 
   const renderSection = () => {
     if (activeSection === 0) return (
@@ -162,18 +160,8 @@ export function IllustratedDayScreen({ dayNumber, contentByLanguage, icons, stor
       </SectionFrame>
     );
 
-    if (activeSection === 4) return (
-      <SectionFrame centered eyebrow={sectionEyebrow} icon={icons.connection} index={4} title={content.sectionTitles.connection}>
-        <View style={styles.connectionSymbol}>
-          <Ionicons name="star" size={29} color={colors.goldDeep} />
-        </View>
-        <Text style={styles.centerBody}>{content.connection.body}</Text>
-        <View style={styles.connectionHighlight}><Text style={styles.connectionHighlightText}>{content.connection.keyLine}</Text></View>
-      </SectionFrame>
-    );
-
     return (
-      <SectionFrame eyebrow={sectionEyebrow} icon={icons.familyChallenge} index={5} title={content.sectionTitles.familyChallenge}>
+      <SectionFrame eyebrow={sectionEyebrow} icon={icons.familyChallenge} index={4} title={content.sectionTitles.familyChallenge}>
         <Text style={styles.bodyText}>{content.familyChallenge.intro}</Text>
         <Text style={styles.challengeInstruction}>{content.familyChallenge.instruction}</Text>
         <Text style={styles.examplesLabel}>{content.familyChallenge.examplesLabel}</Text>
@@ -204,12 +192,12 @@ export function IllustratedDayScreen({ dayNumber, contentByLanguage, icons, stor
   };
 
   const handlePrimary = async () => {
-    if (activeSection < 5) return selectSection(activeSection + 1);
+    if (activeSection < sections.length - 1) return selectSection(activeSection + 1);
     if (!isCompleted) return completeDay(dayNumber);
     router.replace("/home");
   };
 
-  const primaryLabel = activeSection < 5 ? `${content.navigation.next}: ${sections[activeSection + 1].title}`
+  const primaryLabel = activeSection < sections.length - 1 ? `${content.navigation.next}: ${sections[activeSection + 1].title}`
     : isCompleted ? content.navigation.backToJourney : content.navigation.complete;
 
   const handleBack = () => {
@@ -255,7 +243,7 @@ export function IllustratedDayScreen({ dayNumber, contentByLanguage, icons, stor
           <Pressable onPress={() => void handlePrimary()} style={({ pressed }) => [styles.nextButton, pressed && styles.pressed]}>
             <LinearGradient colors={[colors.gold, "#E9B943"]} style={styles.nextGradient}>
               <Text numberOfLines={1} style={styles.nextText}>{primaryLabel}</Text>
-              <Ionicons name={activeSection === 5 && !isCompleted ? "checkmark-circle" : "chevron-forward"} size={20} color={colors.navy} />
+              <Ionicons name={activeSection === sections.length - 1 && !isCompleted ? "checkmark-circle" : "chevron-forward"} size={20} color={colors.navy} />
             </LinearGradient>
           </Pressable>
         </View>

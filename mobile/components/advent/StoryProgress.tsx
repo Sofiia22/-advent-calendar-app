@@ -7,7 +7,6 @@ export type StoryStage =
   | "cover"
   | "story"
   | "truth"
-  | "bigStory"
   | "discussion"
   | "prayer"
   | "complete";
@@ -23,7 +22,6 @@ const STAGES: StoryStage[] = [
   "cover",
   "story",
   "truth",
-  "bigStory",
   "discussion",
   "prayer",
   "complete",

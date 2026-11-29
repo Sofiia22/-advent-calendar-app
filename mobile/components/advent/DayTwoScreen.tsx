@@ -22,7 +22,6 @@ const getSections = (DAY_TWO: typeof DAY_TWO_BY_LANGUAGE[keyof typeof DAY_TWO_BY
   { title: DAY_TWO.bibleStory.title, icon: DAY_TWO.icons.bibleStory },
   { title: DAY_TWO.questions.title, icon: DAY_TWO.icons.questions },
   { title: DAY_TWO.promise.title, icon: DAY_TWO.icons.promise },
-  { title: DAY_TWO.connection.title, icon: DAY_TWO.icons.connection },
   { title: DAY_TWO.familyChallenge.title, icon: DAY_TWO.icons.familyChallenge },
 ] as const;
 
@@ -31,7 +30,6 @@ const TONES = [
   { backgroundColor: colors.paper, borderColor: colors.line },
   { backgroundColor: "#F0F9FC", borderColor: "#C9E6EE" },
   { backgroundColor: "#FFF7DD", borderColor: "#ECD38D" },
-  { backgroundColor: "#EAF3F0", borderColor: "#B8D6CD" },
   { backgroundColor: "#FFF2E5", borderColor: "#EBCBB1" },
 ] as const;
 
@@ -44,7 +42,7 @@ type SectionFrameProps = {
 
 function SectionFrame({ children, icon, index, title }: SectionFrameProps) {
   const { selectedLanguage } = useAdvent();
-  const sectionLabel = selectedLanguage === 'uk' ? `Розділ ${index + 1} з 6` : selectedLanguage === 'ru' ? `Раздел ${index + 1} из 6` : `Section ${index + 1} of 6`;
+  const sectionLabel = selectedLanguage === 'uk' ? `Розділ ${index + 1} з 5` : selectedLanguage === 'ru' ? `Раздел ${index + 1} из 5` : `Section ${index + 1} of 5`;
   return (
     <View style={[styles.card, TONES[index]]}>
       <View style={styles.sectionHeading}>
@@ -139,21 +137,8 @@ export function DayTwoScreen() {
       </SectionFrame>
     );
 
-    if (activeSection === 4) return (
-      <SectionFrame icon={DAY_TWO.icons.connection} index={4} title={DAY_TWO.connection.title}>
-        <Image source={DAY_TWO.connection.image} resizeMode="cover" style={styles.connectionImage} />
-        <View style={styles.connectionCopy}>
-          {DAY_TWO.connection.paragraphs.map((text) => <Text key={text} style={[styles.bodyText, styles.connectionText]}>{text}</Text>)}
-        </View>
-        <View style={styles.connectionHighlight}>
-          <Ionicons name="star" size={18} color={colors.goldDeep} />
-          <Text style={styles.connectionHighlightText}>{DAY_TWO.connection.keyLine}</Text>
-        </View>
-      </SectionFrame>
-    );
-
     return (
-      <SectionFrame icon={DAY_TWO.icons.familyChallenge} index={5} title={DAY_TWO.familyChallenge.title}>
+      <SectionFrame icon={DAY_TWO.icons.familyChallenge} index={4} title={DAY_TWO.familyChallenge.title}>
         {DAY_TWO.familyChallenge.paragraphs.map((text) => <Text key={text} style={styles.bodyText}>{text}</Text>)}
         <View style={styles.familyPrompt}>
           <Text style={styles.familyPromptLabel}>{DAY_TWO.familyChallenge.promptLabel}</Text>
@@ -174,12 +159,12 @@ export function DayTwoScreen() {
   };
 
   const handlePrimary = async () => {
-    if (activeSection < 5) return selectSection(activeSection + 1);
+    if (activeSection < SECTIONS.length - 1) return selectSection(activeSection + 1);
     if (!isCompleted) return completeDay(2);
     router.replace("/home");
   };
 
-  const primaryLabel = activeSection < 5
+  const primaryLabel = activeSection < SECTIONS.length - 1
     ? `${t.next}: ${SECTIONS[activeSection + 1].title}`
     : isCompleted ? t.backToCalendar : t.completeDay(2);
 
@@ -223,7 +208,7 @@ export function DayTwoScreen() {
           <Pressable onPress={() => void handlePrimary()} style={({ pressed }) => [styles.nextButton, pressed && styles.pressed]}>
             <LinearGradient colors={[colors.gold, "#E9B943"]} style={styles.nextGradient}>
               <Text numberOfLines={1} style={styles.nextText}>{primaryLabel}</Text>
-              <Ionicons name={activeSection === 5 && !isCompleted ? "checkmark-circle" : "chevron-forward"} size={20} color={colors.navy} />
+              <Ionicons name={activeSection === SECTIONS.length - 1 && !isCompleted ? "checkmark-circle" : "chevron-forward"} size={20} color={colors.navy} />
             </LinearGradient>
           </Pressable>
         </View>
