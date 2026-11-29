@@ -23,8 +23,12 @@ export function StoryBook({title,pages,language,onLanguage,onClose,onFinish}:{ti
     <StatusBar style="light"/>
     <View style={styles.toolbar}><Pressable accessibilityRole="button" accessibilityLabel={labels.close} onPress={onClose} style={styles.close}><Text style={styles.closeText}>×</Text></Pressable><Text numberOfLines={1} style={styles.bookTitle}>{title}</Text><LanguageSlider language={language} onChange={onLanguage}/></View>
     <View style={[styles.book,spread&&styles.spread]}>
+      <View pointerEvents="box-none" style={{position:'absolute',top:10,left:0,right:0,zIndex:5,flexDirection:'row',justifyContent:'center',gap:12}}>
+        <Pressable testID="book-inline-previous" accessibilityRole="button" accessibilityLabel={labels.previous} disabled={page===0} onPress={()=>setPage(p=>p-1)} style={[styles.nav,{width:48,alignItems:'center',paddingHorizontal:0,borderWidth:1,borderColor:'#c9a65e'},page===0&&styles.disabled]}><Text style={[styles.navText,{fontSize:26}]}>‹</Text></Pressable>
+        <Pressable testID="book-inline-next" accessibilityRole="button" accessibilityLabel={page===pages.length-1?labels.finish:labels.next} onPress={()=>page===pages.length-1?onFinish():setPage(p=>p+1)} style={[styles.nav,{width:48,alignItems:'center',paddingHorizontal:0,borderWidth:1,borderColor:'#c9a65e'}]}><Text style={[styles.navText,{fontSize:26}]}>›</Text></Pressable>
+      </View>
       {spread&&current.image&&<View style={styles.picturePage}><Image accessibilityLabel={current.title} source={current.image} resizeMode="contain" style={styles.spreadImage}/><Text style={styles.caption}>{current.title}</Text></View>}
-      <ScrollView key={page} style={styles.paper} contentContainerStyle={[styles.paperContent,{paddingHorizontal:width<600?22:48}]}>
+      <ScrollView key={page} style={styles.paper} contentContainerStyle={[styles.paperContent,{paddingTop:76,paddingHorizontal:width<600?22:48}]}>
         {!spread&&current.image&&<Image accessibilityLabel={current.title} source={current.image} resizeMode="contain" style={[styles.image,{height:Math.max(140,Math.min(height*.32,320))}]}/>}
         <Text style={styles.chapter}>{labels.page} {page+1} / {pages.length}</Text>
         <Text accessibilityRole="header" style={styles.heading}>{current.title}</Text>
