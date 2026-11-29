@@ -9,7 +9,7 @@ import {
   useState,
   useRef,
 } from "react";
-import { Alert, Platform } from 'react-native';
+import { Alert, AppState, Platform } from 'react-native';
 import { TESTING_UNLOCK } from '../config/testing';
 import { useReviewerAccess } from '../web/reviewerAccess';
 import { addCompletedDay, availableDayFor, canOpenDay, parseCompletedDays } from './progress';
@@ -76,6 +76,20 @@ export function AdventProvider({ children }: AdventProviderProps) {
   const [previewRequested, setPreview] = useState(false);
   const reviewAuthorized = useReviewerAccess();
   const isPreview = previewRequested && reviewAuthorized;
+  const [calendarDay,setCalendarDay]=useState(()=>availableDayFor(Platform.OS,[]));
+  useEffect(()=>{
+    let timer:ReturnType<typeof setTimeout>;
+    const refresh=()=>{
+      setCalendarDay(availableDayFor(Platform.OS,[]));
+      clearTimeout(timer);
+      const now=new Date();
+      const midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+      timer=setTimeout(refresh,Math.min(60000,midnight.getTime()-now.getTime()+50));
+    };
+    refresh();
+    const subscription=AppState.addEventListener('change',state=>{if(state==='active')refresh();});
+    return()=>{clearTimeout(timer);subscription.remove();};
+  },[]);
   const completedRef = useRef<number[]>([]);
   const storageLoaded = useRef(false);
   const writeQueue = useRef(Promise.resolve());
@@ -169,8 +183,8 @@ export function AdventProvider({ children }: AdventProviderProps) {
     Array.from({ length: 24 }, (_, index) => index + 1).find(
       (day) => !completedDays.includes(day),
     ) ?? 24;
-  const currentDay = firstIncomplete;
-  const effectiveAvailableDay = availableDayFor(Platform.OS, completedDays);
+  const currentDay = isPreview ? firstIncomplete : Math.max(1,Math.min(firstIncomplete,calendarDay));
+  const effectiveAvailableDay = calendarDay;
   const canOpen = useCallback((day: number) => canOpenDay(day, completedDays, effectiveAvailableDay, TESTING_UNLOCK || isPreview), [completedDays, effectiveAvailableDay, isPreview]);
 
   const value = useMemo<AdventContextValue>(

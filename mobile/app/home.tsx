@@ -20,7 +20,7 @@ const STARS = [
 
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
-  const { completedDays, currentDay, isHydrated, selectedLanguage } = useAdvent();
+  const { completedDays, currentDay, availableDay, isHydrated, selectedLanguage } = useAdvent();
   const [fontsLoaded] = useAppFonts();
   const t = getTranslations(selectedLanguage);
   const trailWidth = Math.min(width, 1536);
@@ -30,7 +30,7 @@ export default function HomeScreen() {
 
   const openDay = (day: number, state: MilestoneState) => {
     if (state === "locked") {
-      const message = selectedLanguage === 'uk' ? 'Завершіть попередню історію, щоб відкрити наступну.' : selectedLanguage === 'ru' ? 'Завершите предыдущую историю, чтобы открыть следующую.' : 'Complete the previous story to unlock the next one.';
+      const message = selectedLanguage === 'uk' ? 'Історії відкриваються по одній щодня з 1 до 24 грудня 2026 року за місцевим часом вашого пристрою.' : selectedLanguage === 'ru' ? 'Истории открываются по одной ежедневно с 1 по 24 декабря 2026 года по местному времени вашего устройства.' : 'One story opens each day from December 1–24, 2026, in your device’s local time.';
       if (Platform.OS === 'web') window.alert(message);
       else Alert.alert(t.notYetTitle, message);
       return;
@@ -67,6 +67,7 @@ export default function HomeScreen() {
               ))}
             </View>
           </View>
+          {availableDay === 0 && <Text style={{color:'#fff4d9',fontSize:16,marginTop:14}}>{t.notYetMessage}</Text>}
         </LinearGradient>
 
 

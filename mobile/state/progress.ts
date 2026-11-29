@@ -14,18 +14,18 @@ export function unlockedDay(now = new Date()): number {
   return Math.max(0, Math.min(dayCount, Math.floor((localDay - start) / 86400000) + 1));
 }
 
-// Every platform unlocks the next story after contiguous completion, not by date.
+// Reading-order helper only; access is controlled by the calendar below.
 export function progressUnlockedDay(completed: readonly number[]): number {
   for (let day = 1; day <= 24; day++) if (!completed.includes(day)) return day;
   return 24;
 }
 
-export function availableDayFor(_platform: string, completed: readonly number[], _now = new Date()): number {
-  return progressUnlockedDay(completed);
+export function availableDayFor(_platform: string, _completed: readonly number[], now = new Date()): number {
+  return unlockedDay(now);
 }
 
-export function canOpenDay(day: number, completed: readonly number[], unlocked: number, testing = false): boolean {
-  return Number.isInteger(day) && day >= 1 && day <= 24 && (testing || completed.includes(day) || day <= unlocked);
+export function canOpenDay(day: number, _completed: readonly number[], unlocked: number, testing = false): boolean {
+  return Number.isInteger(day) && day >= 1 && day <= 24 && (testing || day <= unlocked);
 }
 
 export function addCompletedDay(completed: readonly number[], day: number, unlocked: number, testing = false): number[] {

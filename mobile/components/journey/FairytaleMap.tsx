@@ -27,7 +27,7 @@ export function FairytaleMap({width,currentDay,completedDays,language,labels,onD
     const row = Math.floor(i / columns), column = row % 2 ? columns - 1 - i % columns : i % columns;
     return [.13 + column * .74 / (columns - 1), .07 + row * .86 / (rows - 1)];
   };
-  const stateFor = (n:number):MilestoneState => completedDays.includes(n)?"completed":canOpenDay(n)?"current":"locked";
+  const stateFor = (n:number):MilestoneState => !canOpenDay(n)?"locked":completedDays.includes(n)?"completed":"current";
   const day = ADVENT_DAYS[selected-1];
   const state = stateFor(selected);
   const stateLabel = (s:MilestoneState) => s==="completed"?labels.completed:s==="current"?labels.current:labels.locked;

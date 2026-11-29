@@ -12,7 +12,7 @@ export const LEGAL_CONTENT = {
       'In the web/PWA version, Netlify serves app files and may process IP addresses and standard request logs for hosting and security. Reading needs no account. Authorized reviewers use a server-verified, temporary HttpOnly cookie; their password is not included in browser code. Offline caches and progress stay on the device and may be cleared by browser storage policies. Local reminders are available in native apps, not this PWA. The PWA privacy policy is also available from Settings → Privacy.',
     ],
     support: [
-      'Tap a numbered stop on the map to open its story. On the website and in the iOS and Android apps, story 1 is available immediately; completing a story unlocks the next, regardless of the date. Read at your own pace. Completed stories remain available.',
+      'Tap a numbered stop on the map to open its story. On the website and in the iOS and Android apps, all stories stay locked until December 1, 2026. One story opens each day from December 1–24 in your device’s local time. Completion does not unlock future dates. Your saved progress is kept.',
       'Read Scripture, Bible Story, Questions, Promise and Family Challenge. Use Complete Day on the last section to save completion. Choose your language after the intro or change it in the story header without losing your place.',
       'Stories work offline after installation. YouTube and Maps need an internet connection. If reminders are unavailable, check notification permissions in your device’s settings.',
       'Do not uninstall the app to fix a problem before preserving your progress. When reporting an issue, include your device model, OS version, app version, day number and selected language. Never send a child’s name or private information.',
@@ -32,7 +32,7 @@ export const LEGAL_CONTENT = {
       'У веб/PWA-версії Netlify надає файли застосунку й може обробляти IP-адреси та стандартні журнали запитів для хостингу й безпеки. Для читання акаунт не потрібен. Авторизовані рецензенти використовують тимчасовий HttpOnly-cookie після серверної перевірки; пароля немає в коді браузера. Офлайн-кеш і прогрес залишаються на пристрої, але браузер може видалити їх за своїми правилами. Місцеві нагадування доступні в нативних застосунках, не в PWA. Політика PWA також доступна в Налаштування → Приватність.',
     ],
     support: [
-      'Натисніть номер на карті, щоб відкрити історію. На сайті та в застосунках iOS і Android перша історія доступна одразу; завершення історії відкриває наступну незалежно від дати. Читайте у своєму темпі. Завершені історії залишаються доступними.',
+      'Натисніть номер на карті, щоб відкрити історію. На сайті та в застосунках iOS і Android усі історії закриті до 1 грудня 2026 року. З 1 до 24 грудня щодня відкривається одна історія за місцевим часом пристрою. Проходження не відкриває майбутні дні. Ваш прогрес зберігається.',
       'Прочитайте Писання, Біблійну історію, Запитання, Обітницю та Сімейне завдання. На останньому розділі натисніть «Завершити день». Оберіть мову після заставки або змініть її вгорі історії без втрати місця читання.',
       'Після встановлення історії працюють без інтернету. Для YouTube та карти потрібне підключення. Якщо нагадування не працюють, перевірте дозвіл на сповіщення в налаштуваннях пристрою.',
       'Не видаляйте застосунок для виправлення помилки, не зберігши прогрес. Для повідомлення про помилку зазначте модель пристрою, версію системи й застосунку, номер дня та мову. Не надсилайте імен дітей або приватної інформації.',
@@ -52,7 +52,7 @@ export const LEGAL_CONTENT = {
       'В веб/PWA-версии Netlify предоставляет файлы приложения и может обрабатывать IP-адреса и стандартные журналы запросов для хостинга и безопасности. Для чтения аккаунт не нужен. Авторизованные рецензенты используют временный HttpOnly-cookie после серверной проверки; пароля нет в коде браузера. Офлайн-кеш и прогресс остаются на устройстве, но браузер может удалить их по своим правилам. Местные напоминания доступны в нативных приложениях, не в PWA. Политика PWA также доступна в Настройки → Приватность.',
     ],
     support: [
-      'Нажмите номер на карте, чтобы открыть историю. На сайте и в приложениях iOS и Android первая история доступна сразу; завершение истории открывает следующую независимо от даты. Читайте в своём темпе. Завершённые истории остаются доступными.',
+      'Нажмите номер на карте, чтобы открыть историю. На сайте и в приложениях iOS и Android все истории закрыты до 1 декабря 2026 года. С 1 по 24 декабря ежедневно открывается одна история по местному времени устройства. Прохождение не открывает будущие дни. Ваш прогресс сохраняется.',
       'Прочитайте Писание, Библейскую историю, Вопросы, Обещание и Семейное задание. В последнем разделе нажмите «Завершить день». Выберите язык после заставки или измените его вверху истории без потери места чтения.',
       'После установки истории работают без интернета. Для YouTube и карты нужно подключение. Если напоминания не работают, проверьте разрешение на уведомления в настройках устройства.',
       'Не удаляйте приложение для исправления ошибки, не сохранив прогресс. Для сообщения об ошибке укажите модель устройства, версию системы и приложения, номер дня и язык. Не отправляйте имена детей или личную информацию.',
